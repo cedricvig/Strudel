@@ -1,0 +1,32 @@
+// Trance.js - A simple trance track
+// Uses a sawtooth lead and bass with a classic 4/4 beat
+
+// Set CPM (Cycles Per Minute) for trance tempo
+setCpm(132/4)
+
+// Custom acid envelope effect
+register('acidenv',(x,pat)=>pat.lpf(200).lpenv(x *9).lps(.2).lpd(.12))
+
+// Leading melody
+let lead= n("<0 4 9 7>*16".add("<7 _ _ 6 5 _ 8 4>*2"))
+.scale("g:minor").trans(-12)
+.s("sawtooth").acidenv(1)  
+.delay(4)
+.fm(0.7).fmwave('white')
+.room(.3)
+
+// Deep bassline
+let bass= n("<7 _ _ 6 5 _ <5 3> <6 4>>*2")
+.scale("g:minor").trans(-24)
+.detune(rand)
+.s("supersaw").acidenv(.8)  
+.delay(5)
+.room(.5)
+
+// Drum pattern
+let drums= s("<bd _ sd hh>*8").bank("RolandTR909").gain(1.2)
+let clap= s("cp:1*4").struct(" ~ x ~ ~ x ~ ~ x").gain(1.3)
+let bassDrums= s("sbd:1").struct(" ~ ~ x x ~ x ~ x").gain(1.3)
+
+// Final mix
+stack(bassDrums, drums, clap, lead, bass)
