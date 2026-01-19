@@ -12,7 +12,7 @@ let lead= n("<0 4 9 7>*16".add("<7 _ _ 6 5 _ 8 4>*2"))
 .scale("g:minor").trans(-12)
 .s("sawtooth").acidenv(1)  
 .delay(4)
-.fm(0.7).fmwave('white')
+.fm(.2).fmwave('white')
 .room(.3)
 
 // Deep bassline
@@ -29,4 +29,14 @@ let clap= s("cp:1*4").struct(" ~ x ~ ~ x ~ ~ x").gain(1.3)
 let bassDrums= s("sbd:1").struct(" ~ ~ x x ~ x ~ x").gain(1.3)
 
 // Final mix
-stack(bassDrums, drums, clap, lead, bass)
+arrange(
+  [1,stack(clap,drums, bassDrums).gain(saw.range(0, 1))],
+  [3,stack(clap,drums, bassDrums)],
+  [1,stack(clap,drums, bassDrums, lead.gain(saw.range(0, 1)))],
+  [8,stack(clap,drums, bassDrums, lead)],
+  [8,stack(clap,drums, bassDrums, lead, bass)],
+  [8,stack(clap,drums, bassDrums, lead)],
+  [4,stack(clap,drums, bassDrums, lead, bass)],
+  [4,stack(clap,drums, bassDrums, lead)],
+  [2,stack(clap,drums, lead)]
+)
